@@ -21,3 +21,30 @@
   color: red;
   font-weight: bold;
 }
+
+.diary-form {
+  display: grid;
+  gap: 12px;
+  max-width: 400px;
+  margin-bottom: 30px;
+}
+
+.diary-form div {
+  display: grid;
+  gap: 5px;
+}
+
+.diary-form input,
+.diary-form select,
+.diary-form button {
+  padding: 10px;
+  font: inherit;
+}
+
+.diary-form button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 5px;
+  background: #2563eb;
+  color: white;
+}
