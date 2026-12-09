@@ -1,4 +1,4 @@
-.container {
+﻿.container {
   max-width: 800px;
   margin: 40px auto;
   padding: 20px;
@@ -24,24 +24,52 @@
 
 .diary-form {
   display: grid;
-  gap: 12px;
-  max-width: 400px;
+  gap: 16px;
+  max-width: 450px;
   margin-bottom: 30px;
 }
 
-.diary-form div {
+.diary-form > div {
   display: grid;
   gap: 5px;
 }
 
-.diary-form input,
-.diary-form select,
-.diary-form button {
+.diary-form input[type="date"] {
   padding: 10px;
   font: inherit;
 }
 
+.diary-form fieldset {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.diary-form legend {
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.radio-option input {
+  cursor: pointer;
+}
+
 .diary-form button {
+  padding: 10px;
+  font: inherit;
   cursor: pointer;
   border: 0;
   border-radius: 5px;

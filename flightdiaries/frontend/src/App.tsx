@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import axios from 'axios'
 import type { DiaryEntry, NewDiaryEntry, Weather, Visibility } from './types'
@@ -114,37 +114,41 @@ const App = () => {
           />
         </div>
 
-        <div>
-          <label htmlFor="weather">Weather</label>
-          <select
-            id="weather"
-            value={weather}
-            onChange={(event) => setWeather(event.target.value as Weather)}
-          >
+        <fieldset>
+          <legend>Weather</legend>
+          <div className="radio-options">
             {weatherOptions.map((option) => (
-              <option key={option} value={option}>
+              <label key={option} className="radio-option">
+                <input
+                  type="radio"
+                  name="weather"
+                  value={option}
+                  checked={weather === option}
+                  onChange={() => setWeather(option)}
+                />
                 {option}
-              </option>
+              </label>
             ))}
-          </select>
-        </div>
+          </div>
+        </fieldset>
 
-        <div>
-          <label htmlFor="visibility">Visibility</label>
-          <select
-            id="visibility"
-            value={visibility}
-            onChange={(event) =>
-              setVisibility(event.target.value as Visibility)
-            }
-          >
+        <fieldset>
+          <legend>Visibility</legend>
+          <div className="radio-options">
             {visibilityOptions.map((option) => (
-              <option key={option} value={option}>
+              <label key={option} className="radio-option">
+                <input
+                  type="radio"
+                  name="visibility"
+                  value={option}
+                  checked={visibility === option}
+                  onChange={() => setVisibility(option)}
+                />
                 {option}
-              </option>
+              </label>
             ))}
-          </select>
-        </div>
+          </div>
+        </fieldset>
 
         <button type="submit">Add entry</button>
       </form>
