@@ -1,0 +1,23 @@
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.diary-entry {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: white;
+}
+
+.diary-entry h3 {
+  margin-top: 0;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
