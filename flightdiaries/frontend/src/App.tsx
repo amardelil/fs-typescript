@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import axios from 'axios'
 import type { DiaryEntry, NewDiaryEntry, Weather, Visibility } from './types'
 import diaryService from './diaryService'
 import './App.css'
@@ -19,6 +20,42 @@ const visibilityOptions: Visibility[] = [
   'poor',
 ]
 
+const getErrorMessage = (error: unknown): string => {
+  if (axios.isAxiosError(error)) {
+    const responseData: unknown = error.response?.data
+
+    if (typeof responseData === 'string') {
+      return responseData
+    }
+
+    if (
+      typeof responseData === 'object' &&
+      responseData !== null &&
+      'error' in responseData &&
+      typeof responseData.error === 'string'
+    ) {
+      return responseData.error
+    }
+
+    if (
+      typeof responseData === 'object' &&
+      responseData !== null &&
+      'message' in responseData &&
+      typeof responseData.message === 'string'
+    ) {
+      return responseData.message
+    }
+
+    return error.message
+  }
+
+  if (error instanceof Error) {
+    return error.message
+  }
+
+  return 'An unknown error occurred'
+}
+
 const App = () => {
   const [diaries, setDiaries] = useState<DiaryEntry[]>([])
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -33,11 +70,7 @@ const App = () => {
         const entries = await diaryService.getAll()
         setDiaries(entries)
       } catch (error: unknown) {
-        setErrorMessage(
-          error instanceof Error
-            ? error.message
-            : 'An unknown error occurred'
-        )
+        setErrorMessage(getErrorMessage(error))
       }
     }
 
@@ -46,6 +79,7 @@ const App = () => {
 
   const submitDiary = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    setErrorMessage(null)
 
     const newEntry: NewDiaryEntry = {
       date,
@@ -58,11 +92,7 @@ const App = () => {
       setDiaries((currentDiaries) => currentDiaries.concat(createdEntry))
       setErrorMessage(null)
     } catch (error: unknown) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'An unknown error occurred'
-      )
+      setErrorMessage(getErrorMessage(error))
     }
   }
 
