@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "lint": "eslint .",
     "start": "node --experimental-transform-types src/index.ts",
     "dev": "concurrently \"node --watch --experimental-transform-types src/index.ts\" \"tsc --noEmit --watch\""
