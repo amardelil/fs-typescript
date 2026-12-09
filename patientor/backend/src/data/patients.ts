@@ -1,47 +1,85 @@
-import type { Patient } from '../types.js';
+﻿import { Gender, HealthCheckRating, type Patient } from '../types.ts';
 
 const data: Patient[] = [
-    {
-        'id': 'd2773336-f723-11e9-8f0b-362b9e155667',
-        'name': 'John McClane',
-        'dateOfBirth': '1986-07-09',
-        'ssn': '090786-122X',
-        'gender': 'male',
-        'occupation': 'New york city cop'
-    },
-    {
-        'id': 'd2773598-f723-11e9-8f0b-362b9e155667',
-        'name': 'Martin Riggs',
-        'dateOfBirth': '1979-01-30',
-        'ssn': '300179-77A',
-        'gender': 'male',
-        'occupation': 'Cop'
-    },
-    {
-        'id': 'd27736ec-f723-11e9-8f0b-362b9e155667',
-        'name': 'Hans Gruber',
-        'dateOfBirth': '1970-04-25',
-        'ssn': '250470-555L',
-        'gender': 'other',
-        'occupation': 'Technician'
-    },
-    {
-        'id': 'd2773822-f723-11e9-8f0b-362b9e155667',
-        'name': 'Dana Scully',
-        'dateOfBirth': '1974-01-05',
-        'ssn': '050174-432N',
-        'gender': 'female',
-        'occupation': 'Forensic Pathologist'
-    },
-    {
-        'id': 'd2773c6e-f723-11e9-8f0b-362b9e155667',
-        'name': 'Matti Luukkainen',
-        'dateOfBirth': '1971-04-09',
-        'ssn': '090471-8890',
-        'gender': 'male',
-        'occupation': 'Digital evangelist'
-    }
+  {
+    id: 'd2773336-f723-11e9-8f0b-362b9e155667',
+    name: 'John McClane',
+    dateOfBirth: '1986-07-09',
+    ssn: '090786-122X',
+    gender: Gender.Male,
+    occupation: 'New york city cop',
+    entries: [
+      {
+        id: 'e1',
+        type: 'Hospital',
+        date: '2025-01-10',
+        specialist: 'Dr. House',
+        description: 'Admitted for observation after an accident.',
+        discharge: {
+          date: '2025-01-12',
+          criteria: 'Stable condition and no further complications.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'd2773598-f723-11e9-8f0b-362b9e155667',
+    name: 'Martin Riggs',
+    dateOfBirth: '1979-01-30',
+    ssn: '300179-77A',
+    gender: Gender.Male,
+    occupation: 'Cop',
+    entries: [
+      {
+        id: 'e2',
+        type: 'OccupationalHealthcare',
+        date: '2025-02-15',
+        specialist: 'Dr. Who',
+        description: 'Routine occupational health check.',
+        employerName: 'Police Department',
+        sickLeave: {
+          startDate: '2025-02-16',
+          endDate: '2025-02-18'
+        }
+      }
+    ]
+  },
+  {
+    id: 'd27736ec-f723-11e9-8f0b-362b9e155667',
+    name: 'Hans Gruber',
+    dateOfBirth: '1970-04-25',
+    ssn: '250470-555L',
+    gender: Gender.Other,
+    occupation: 'Technician',
+    entries: [
+      {
+        id: 'e3',
+        type: 'HealthCheck',
+        date: '2025-03-01',
+        specialist: 'Dr. Strange',
+        description: 'Annual health check.',
+        healthCheckRating: HealthCheckRating.LowRisk
+      }
+    ]
+  },
+  {
+    id: 'd2773822-f723-11e9-8f0b-362b9e155667',
+    name: 'Dana Scully',
+    dateOfBirth: '1974-01-05',
+    ssn: '050174-432N',
+    gender: Gender.Female,
+    occupation: 'Medical doctor',
+    entries: []
+  },
+  {
+    id: 'd2773c6e-f723-11e9-8f0b-362b9e155667',
+    name: 'Matti Luukkainen',
+    dateOfBirth: '1971-04-09',
+    ssn: '090471-8890',
+    gender: Gender.Male,
+    occupation: 'Digital evangelist',
+    entries: []
+  }
 ];
 
 export default data;
-
